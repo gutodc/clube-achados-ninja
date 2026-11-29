@@ -18,14 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Ensure GitHub Pages is enabled
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          # First-time enable with Actions as source; ignore if it already exists.
-          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages" \
-            -H "Accept: application/vnd.github+json" \
-            -f build_type='workflow' || true
       - name: Decode PNG assets and stage the site
         run: |
           set -e
@@ -38,6 +30,8 @@ jobs:
           cp -a como-validamos aviso-de-afiliado assets _site/
           rm -f _site/assets/*.b64
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
