@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gutodc.github.io/clube-achados-ninja/sitemap.xml
