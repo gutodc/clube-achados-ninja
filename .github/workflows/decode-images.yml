@@ -1,0 +1,30 @@
+name: decode-images
+on:
+  push:
+    paths: ['assets/*.b64']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: decode-images
+  cancel-in-progress: false
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          shopt -s nullglob
+          for f in assets/*.b64; do
+            base64 -d "$f" > "${f%.b64}"
+          done
+          git add assets/*.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Decode PNG assets"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
