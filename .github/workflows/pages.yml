@@ -27,6 +27,7 @@ jobs:
           done
           mkdir -p _site
           cp -a index.html 404.html robots.txt sitemap.xml .nojekyll _site/
+          cp -a *.txt _site/
           cp -a como-validamos aviso-de-afiliado assets _site/
           rm -f _site/assets/*.b64
       - uses: actions/configure-pages@v5
