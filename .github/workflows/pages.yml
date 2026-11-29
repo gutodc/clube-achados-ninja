@@ -1,0 +1,45 @@
+name: Deploy GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure GitHub Pages is enabled
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # First-time enable with Actions as source; ignore if it already exists.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages" \
+            -H "Accept: application/vnd.github+json" \
+            -f build_type='workflow' || true
+      - name: Decode PNG assets and stage the site
+        run: |
+          set -e
+          shopt -s nullglob
+          for f in assets/*.b64; do
+            base64 -d "$f" > "${f%.b64}"
+          done
+          mkdir -p _site
+          cp -a index.html 404.html robots.txt sitemap.xml .nojekyll _site/
+          cp -a como-validamos aviso-de-afiliado assets _site/
+          rm -f _site/assets/*.b64
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

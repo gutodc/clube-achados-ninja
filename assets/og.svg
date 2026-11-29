@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0a0c10"/>
+  <rect y="560" width="1200" height="70" fill="#12151c"/>
+  <text x="88" y="110" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#f2b53a" letter-spacing="2">CLUBE ACHADOS NINJA</text>
+  <rect x="88" y="168" width="96" height="96" rx="28" fill="#f2b53a"/>
+  <text x="136" y="228" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800" fill="#0a0c10">CAN</text>
+  <text x="210" y="230" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="800" fill="#ffffff">Só oferta verdadeira.</text>
+  <text x="88" y="320" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="800" fill="#ffc95c">O resto a gente deixa passar.</text>
+  <text x="88" y="400" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#c9ccd3">Grupo grátis de achados do Mercado Livre.</text>
+  <text x="88" y="436" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#c9ccd3">Preço conferido no Zoom e no Buscapé antes de postar.</text>
+  <text x="88" y="605" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#9aa0ab">gutodc.github.io/clube-achados-ninja</text>
+  <text x="1110" y="605" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#f2b53a">Oferta conferida no Zoom</text>
+</svg>
