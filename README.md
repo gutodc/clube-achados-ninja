@@ -10,6 +10,4 @@ Páginas:
 - `/como-validamos/`
 - `/aviso-de-afiliado/`
 
-Hospedado no GitHub Pages, a partir da branch `main`. Sem página de ofertas nesta fase.
-
-O visual reaproveita o tema Editorial Obsidiana (obsidiana + dourado). A capa `assets/og.png` começa como arte provisória em texto.
+Hospedado no GitHub Pages, a partir da branch `main`. As fontes e as imagens ficam neste repositório. Sem página de ofertas nesta fase.
