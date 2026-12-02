@@ -18,18 +18,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Decode PNG assets and stage the site
+      - name: Decode binary assets and stage the site
         run: |
           set -e
           shopt -s nullglob
-          for f in assets/*.b64; do
+          for f in assets/*.b64 assets/fonts/*.b64; do
             base64 -d "$f" > "${f%.b64}"
           done
           mkdir -p _site
           cp -a index.html 404.html robots.txt sitemap.xml .nojekyll _site/
           cp -a *.txt _site/
           cp -a como-validamos aviso-de-afiliado assets _site/
-          rm -f _site/assets/*.b64
+          rm -f _site/assets/*.b64 _site/assets/fonts/*.b64
+          test -f _site/358adc3c25d9861b442f85e142cfd4d1.txt
+          if compgen -G "assets/fonts/*.b64" > /dev/null; then test -s _site/assets/fonts/body.woff2 && test -s _site/assets/fonts/display.woff2; fi
       - uses: actions/configure-pages@v5
         with:
           enablement: true
