@@ -9,7 +9,7 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
     environment:
@@ -18,7 +18,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - id: tip
+        name: Skip stale commits
+        run: |
+          set -e
+          git fetch --depth=1 origin "${GITHUB_REF_NAME}"
+          latest=$(git rev-parse "origin/${GITHUB_REF_NAME}")
+          echo "latest=$latest"
+          echo "this=$GITHUB_SHA"
+          if [ "$GITHUB_SHA" != "$latest" ]; then
+            echo "This run is for an older commit; main is already at $latest. Skipping deploy."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
       - name: Decode binary assets and stage the site
+        if: steps.tip.outputs.skip != '1'
         run: |
           set -e
           shopt -s nullglob
@@ -32,11 +45,14 @@ jobs:
           rm -f _site/assets/*.b64 _site/assets/fonts/*.b64
           test -f _site/358adc3c25d9861b442f85e142cfd4d1.txt
           if compgen -G "assets/fonts/*.b64" > /dev/null; then test -s _site/assets/fonts/body.woff2 && test -s _site/assets/fonts/display.woff2; fi
-      - uses: actions/configure-pages@v5
+      - if: steps.tip.outputs.skip != '1'
+        uses: actions/configure-pages@v5
         with:
           enablement: true
-      - uses: actions/upload-pages-artifact@v3
+      - if: steps.tip.outputs.skip != '1'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - id: deployment
+      - if: steps.tip.outputs.skip != '1'
+        id: deployment
         uses: actions/deploy-pages@v4
